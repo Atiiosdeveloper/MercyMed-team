@@ -464,3 +464,4 @@ h3.sub { margin-top: 1.6em; color: var(--red); font-size: 1.15rem; }
   .highlights { grid-template-columns: 1fr; }
 }
 @media (max-width: 480px) { .proto-bar { font-size: .72rem; padding: 4px 10px; line-height: 1.35; } }
+.form-hint { margin: 0 0 14px; font-weight: 600; font-size: .95rem; color: var(--grey); background: var(--tint); border-radius: 8px; padding: 8px 12px; }
