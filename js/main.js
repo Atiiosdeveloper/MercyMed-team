@@ -40,6 +40,9 @@
   document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
     english[el.getAttribute("data-i18n-alt")] = el.alt;
   });
+  document.querySelectorAll("[data-i18n-title]").forEach(function (el) {
+    english[el.getAttribute("data-i18n-title")] = el.title;
+  });
 
   function t(key) {
     if (current !== "en" && dict[current] && dict[current][key]) return dict[current][key];
@@ -227,6 +230,9 @@
     });
     document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
       el.alt = t(el.getAttribute("data-i18n-alt"));
+    });
+    document.querySelectorAll("[data-i18n-title]").forEach(function (el) {
+      el.title = t(el.getAttribute("data-i18n-title"));
     });
     document.querySelectorAll(".lang-switch button").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.dataset.lang === lang));

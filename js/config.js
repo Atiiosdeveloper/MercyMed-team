@@ -7,10 +7,10 @@
 window.MM_CONFIG = {
   // Clinic WhatsApp number, digits only with country code, e.g. "996555123456".
   // Empty: WhatsApp still opens with the message ready, and the visitor picks the chat.
-  whatsappNumber: "",
+  whatsappNumber: "996770231813",   // +996 770 231 813
 
   // Instagram account without "@". Empty: shown as "TBC".
-  instagramHandle: "",
+  instagramHandle: "mercymed.kg",
 
   // Prices as they should appear, e.g. "1 500 KGS" or "from 800 KGS".
   // Empty: the card shows "ask us on WhatsApp".

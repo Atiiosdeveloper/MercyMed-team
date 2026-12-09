@@ -362,3 +362,13 @@ h3.sub { margin-top: 1.6em; color: var(--red); font-size: 1.15rem; }
   .lang-list { grid-template-columns: 1fr 1fr; }
   .wa-float { font-size: 1.17rem; }
 }
+
+/* Contact details from the clinic */
+.addr { font-weight: 600; margin-bottom: .3em; }
+.small-muted { font-size: .92rem; opacity: .85; margin: 0; }
+.phone-big { margin: 0 0 12px; font-size: 1.35rem; font-weight: 700; }
+.phone-big a { color: var(--grey); text-decoration: none; }
+.phone-big a:hover { color: var(--orange-4); }
+#instagram .insta { margin-top: 0; }
+#instagram h2 { margin-bottom: .3em; }
+#instagram h2::after { display: none; }
