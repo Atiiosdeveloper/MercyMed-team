@@ -184,6 +184,8 @@
     if (type) lines.push(t("msgType") + ": " + t(type === "child" ? "fTypeChild" : "fTypeAdult"));
     if (form.doctor.value) lines.push(t("msgDoctor") + ": " + pick(doctorByValue(form.doctor.value).name));
     if (form.prefdate.value.trim()) lines.push(t("msgDate") + ": " + formatDate(form.prefdate.value));
+    var note = form.note.value.trim().replace(/\s+/g, " ");
+    if (note) lines.push(t("msgNote") + ": " + note);
     var msg = lines.join("\n");
     previewText.textContent = msg;
     waLink.href = waUrl(msg);

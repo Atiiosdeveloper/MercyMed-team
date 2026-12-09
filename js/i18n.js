@@ -10,7 +10,7 @@ window.MM_I18N = {
     moreAbout: "Our mission, vision and values", showLess: "Show less",
     msgHello: "Hello! I would like to book an appointment at MercyMed.",
     msgName: "Name", msgDob: "Date of birth", msgPhone: "Phone",
-    msgType: "Consultation", msgDoctor: "Preferred doctor", msgDate: "Preferred date",
+    msgType: "Consultation", msgDoctor: "Preferred doctor", msgDate: "Preferred date", msgNote: "Comment",
     msgGreet: "Hello MercyMed! I have a question."
   },
   ru: {
@@ -21,6 +21,7 @@ window.MM_I18N = {
     ariaHome: "MercyMed – на главную", ariaLang: "Язык", ariaNav: "Главное меню", ariaTop: "MercyMed – наверх",
     altJonathan: "д-р Джонатан Уильямс", altMahabat: "Махабат Алиева", altIrina: "д-р Ирина Пак", altLukas: "д-р Лукас Майер-Ландхольт",
     phDate: "ДД.ММ.ГГГГ",
+    fNote: "Комментарий (необязательно)", phNote: "Например: нужен доступ для коляски, нужен переводчик, удобнее утром", msgNote: "Комментарий",
     ctaContact: "Адрес и контакты", moreServices: "Показать все услуги", moreTeam: "Показать всю команду",
     moreAbout: "Миссия, видение и ценности", showLess: "Свернуть", ariaToTop: "Наверх",
     menu: "Меню",
@@ -167,6 +168,7 @@ window.MM_I18N = {
     ariaHome: "MercyMed – башкы бет", ariaLang: "Тил", ariaNav: "Башкы меню", ariaTop: "MercyMed – жогору",
     altJonathan: "д-р Джонатан Уильямс", altMahabat: "Махабат Алиева", altIrina: "д-р Ирина Пак", altLukas: "д-р Лукас Майер-Ландхольт",
     phDate: "КК.АА.ЖЖЖЖ",
+    fNote: "Комментарий (милдеттүү эмес)", phNote: "Мисалы: майыптар коляскасы үчүн кирүү, котормочу керек, эртең менен ыңгайлуу", msgNote: "Комментарий",
     ctaContact: "Дарек жана байланыш", moreServices: "Бардык кызматтарды көрсөтүү", moreTeam: "Бүт команданы көрсөтүү",
     moreAbout: "Миссия, көз караш жана баалуулуктар", showLess: "Жыйноо", ariaToTop: "Жогору",
     menu: "Меню",
