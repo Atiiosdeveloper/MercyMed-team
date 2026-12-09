@@ -379,6 +379,56 @@ h3.sub { margin-top: 1.6em; color: var(--red); font-size: 1.15rem; }
 
 /* One clear booking action: the floating button is for phones only and opens the booking form */
 .wa-float { display: none; }
-@media (max-width: 860px) { .wa-float { display: inline-flex; } }
+@media (max-width: 860px) { body.scrolled .wa-float { display: inline-flex; } }
 .services-note { margin: 18px 0 0; font-size: .98rem; }
 .services-note a { color: var(--grey); font-weight: 700; text-decoration-color: var(--orange-2); text-underline-offset: 3px; }
+
+/* =========================================================
+   Phones: shorter page
+   ========================================================= */
+.show-more, .mobile-only { display: none; }
+.to-top { position: fixed; left: 12px; bottom: 12px; z-index: 40; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line);
+  background: var(--white); box-shadow: 0 6px 18px rgba(88,89,91,.25); cursor: pointer; display: grid; place-items: center; }
+.to-top[hidden] { display: none; }
+.to-top svg { width: 24px; height: 24px; fill: none; stroke: var(--grey); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+@media (min-width: 861px) { .to-top { display: none; } }
+
+@media (max-width: 860px) {
+  .mobile-only { display: inline-flex; }
+  .show-more { display: flex; width: 100%; margin-top: 16px; }
+  .collapsible:not(.is-open) > .extra { display: none; }
+  .card-stack.collapsible:not(.is-open) { display: none; }
+  .section { padding: 44px 0; }
+
+  /* Hero: one row of small round photos instead of a big collage */
+  .hero { padding: 28px 0 24px; }
+  .hero-art { min-height: 0; padding: 0; margin: 0; order: -1; }
+  .hero-art .stripes { display: none; }
+  .hero-photos { grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; max-width: 320px; }
+  .hero-photos img, .hero-photos img:nth-child(2), .hero-photos img:nth-child(4) { transform: none; border-radius: 50%; border-width: 3px; }
+  .hero-buttons { gap: 10px; margin-top: 18px; }
+  .highlights { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px; }
+  .highlights li { padding: 12px 14px; }
+  .highlights span { font-size: .85rem; }
+
+  /* Services and team: compact cards */
+  .steps { gap: 8px; margin-bottom: 20px; }
+  .steps li { padding: 10px 12px; }
+  .service { padding: 18px; }
+  .service .icon { width: 40px; height: 40px; margin-bottom: 8px; }
+  .person { display: grid; grid-template-columns: 72px 1fr; column-gap: 14px; text-align: left; padding: 16px; }
+  .person .avatar { grid-row: 1 / span 3; width: 72px; height: 72px; margin: 0; font-size: 1.4rem; }
+  .person h3, .person .role { margin-bottom: 2px; }
+
+  /* Decorative blocks are not needed on phones */
+  .quote-card, .stat-card { display: none; }
+  .photo-card img { max-height: 220px; }
+  .lang-card { padding: 18px; }
+  .lang-list { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .lang-list li { padding: 8px; font-size: .9rem; text-align: center; }
+  .map-card iframe { height: 220px; }
+}
+@media (max-width: 480px) {
+  .highlights { grid-template-columns: 1fr 1fr; }
+  .hero-buttons .btn { width: 100%; }
+}

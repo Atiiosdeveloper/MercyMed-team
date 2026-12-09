@@ -79,6 +79,7 @@
           <div class="hero-buttons">
             <a href="#book" class="btn btn-primary" data-i18n="ctaBookConsult">Book a consultation</a>
             <a href="#services" class="btn btn-outline" data-i18n="ctaDiscover">Discover our services</a>
+            <a href="#contact" class="btn btn-outline mobile-only" data-i18n="ctaContact">Address &amp; contacts</a>
           </div>
         </div>
         <div class="hero-art">
@@ -119,7 +120,7 @@
             <li data-i18n="bring4">Training for local doctors and medical students</li>
           </ul>
         </div>
-        <div class="card-stack">
+        <div class="card-stack" data-collapse="0" data-more="moreAbout">
           <div class="info-card">
             <h3 data-i18n="missionT">Our mission</h3>
             <p data-i18n="missionD">To improve the quality of life of our patients through competent, compassionate and comprehensive medical care.</p>
@@ -152,7 +153,7 @@
           <li><span>2</span><p data-i18n="step2">The doctor examines you and decides which tests are needed.</p></li>
           <li><span>3</span><p data-i18n="step3">Ultrasound, EKG or lab tests are done here, and results come back to your doctor.</p></li>
         </ol>
-        <div class="grid grid-3">
+        <div class="grid grid-3" data-collapse="3" data-more="moreServices">
           <article class="service">
             <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3v6a4 4 0 0 0 8 0V3M10 13v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/></svg></div>
             <h3 data-i18n="consultT">Doctor consultations</h3>
@@ -286,7 +287,7 @@
       <div class="container">
         <h2 data-i18n="teamTitle">Our team</h2>
         <p class="section-lead" data-i18n="teamLead">Doctors, our doula and the staff who welcome you: meet the people of MercyMed.</p>
-        <div class="grid grid-team" id="team-grid"></div>
+        <div class="grid grid-team" id="team-grid" data-collapse="4" data-more="moreTeam"></div>
       </div>
     </section>
 
@@ -468,6 +469,9 @@
     </div>
   </footer>
 
+  <button type="button" class="to-top" id="to-top" aria-label="Back to top" data-i18n-aria="ariaToTop" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+  </button>
   <a class="wa-float" href="#book">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg>
     <span data-i18n="ctaBook">Book appointment</span>

@@ -6,6 +6,8 @@
 window.MM_I18N = {
   en: {
     pageTitle: "", pageDesc: "",
+    moreServices: "Show all services", moreTeam: "Show the whole team",
+    moreAbout: "Our mission, vision and values", showLess: "Show less",
     msgHello: "Hello! I would like to book an appointment at MercyMed.",
     msgName: "Name", msgDob: "Date of birth", msgPhone: "Phone",
     msgType: "Consultation", msgDoctor: "Preferred doctor", msgDate: "Preferred date",
@@ -19,6 +21,8 @@ window.MM_I18N = {
     ariaHome: "MercyMed – на главную", ariaLang: "Язык", ariaNav: "Главное меню", ariaTop: "MercyMed – наверх",
     altJonathan: "д-р Джонатан Уильямс", altMahabat: "Махабат Алиева", altIrina: "д-р Ирина Пак", altLukas: "д-р Лукас Майер-Ландхольт",
     phDate: "ДД.ММ.ГГГГ",
+    ctaContact: "Адрес и контакты", moreServices: "Показать все услуги", moreTeam: "Показать всю команду",
+    moreAbout: "Миссия, видение и ценности", showLess: "Свернуть", ariaToTop: "Наверх",
     menu: "Меню",
     navAbout: "О нас", navServices: "Услуги", navIntl: "Иностранным пациентам",
     navCorporate: "Организациям", navEducation: "Обучение", navTeam: "Команда",
@@ -163,6 +167,8 @@ window.MM_I18N = {
     ariaHome: "MercyMed – башкы бет", ariaLang: "Тил", ariaNav: "Башкы меню", ariaTop: "MercyMed – жогору",
     altJonathan: "д-р Джонатан Уильямс", altMahabat: "Махабат Алиева", altIrina: "д-р Ирина Пак", altLukas: "д-р Лукас Майер-Ландхольт",
     phDate: "КК.АА.ЖЖЖЖ",
+    ctaContact: "Дарек жана байланыш", moreServices: "Бардык кызматтарды көрсөтүү", moreTeam: "Бүт команданы көрсөтүү",
+    moreAbout: "Миссия, көз караш жана баалуулуктар", showLess: "Жыйноо", ariaToTop: "Жогору",
     menu: "Меню",
     navAbout: "Биз жөнүндө", navServices: "Кызматтар", navIntl: "Чет элдик бейтаптарга",
     navCorporate: "Уюмдарга", navEducation: "Окутуу", navTeam: "Команда",

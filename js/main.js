@@ -254,6 +254,52 @@
     });
   });
 
+  /* ---------- Phones: shorter page ---------- */
+  // Long sections show only their first cards on phones, with a "Show all" button.
+  // On wider screens everything is shown and the buttons are hidden by CSS.
+  var collapsibles = Array.prototype.slice.call(document.querySelectorAll("[data-collapse]"));
+  collapsibles.forEach(function (box) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn btn-outline show-more";
+    btn.setAttribute("aria-expanded", "false");
+    btn.addEventListener("click", function () {
+      var open = box.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", String(open));
+      labelMore(box, btn);
+      if (!open) box.scrollIntoView({ block: "start" });
+    });
+    box.moreBtn = btn;
+    box.parentNode.insertBefore(btn, box.nextSibling);
+  });
+  function labelMore(box, btn) {
+    var n = box.children.length;
+    btn.textContent = box.classList.contains("is-open") ? t("showLess")
+      : t(box.getAttribute("data-more")) + (box.getAttribute("data-collapse") !== "0" ? " (" + n + ")" : "");
+  }
+  function applyCollapse() {
+    collapsibles.forEach(function (box) {
+      var limit = +box.getAttribute("data-collapse");
+      Array.prototype.forEach.call(box.children, function (c, i) { c.classList.toggle("extra", i >= limit); });
+      box.classList.add("collapsible");
+      labelMore(box, box.moreBtn);
+    });
+  }
+
+  // Back-to-top button after scrolling down
+  var toTop = document.getElementById("to-top");
+  // The floating "Book" button appears once the hero's own Book button is scrolled away
+  function onScroll() {
+    toTop.hidden = window.scrollY < 1200;
+    document.body.classList.toggle("scrolled", window.scrollY > 650);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  toTop.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    document.querySelector(".brand").focus({ preventScroll: true });
+  });
+
   /* ---------- Switching language ---------- */
   function setLanguage(lang) {
     if (!(lang === "en" || dict[lang])) lang = "en";
@@ -289,6 +335,7 @@
     renderLinks();
     renderTeam();
     renderDoctorOptions();
+    applyCollapse();
     if (!preview.hidden) buildMessage();
     try { localStorage.setItem("mm-lang", lang); } catch (e) { /* storage unavailable */ }
   }
