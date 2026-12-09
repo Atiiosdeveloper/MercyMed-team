@@ -25,14 +25,25 @@ Preview: https://atiiosdeveloper.github.io/MercyMed-team/
 - **Fonts:** lighter headings (Open Sans) – the client prefers finer, modern fonts.
 - **Search:** page title/description with "English-speaking doctors", "family & children's clinic", plus schema.org data.
 
-Still waiting for MercyMed: WhatsApp number, phone, email, exact address, opening hours, prices,
-Instagram handle (for the feed), years of experience per staff member.
-Not done yet (team decision pending): an easy way for clinic staff to update the site without editing code.
+## Round 2 (December) – team proposals
+- **Clinic details added:** WhatsApp +996 770 231 813, address 18/15 Isakeev Street, block 3 (Ala-Too residential complex),
+  map and 2GIS/Google Maps links to the address, Instagram @mercymed.kg (own section above Contact).
+- **Russian/Kyrgyz finished:** staff names in Cyrillic, page title and Google description translated, dates typed as
+  DD.MM.YYYY, shareable links `?lang=en|ru|ky`, "TBC" translated, smaller "translation pending review" note.
+- **One clear booking action:** WhatsApp opens only from the booking form and the number in Contact
+  (was 14 WhatsApp buttons). Floating "Book" button on phones only.
+- **Shorter phone page:** "Show all" for services and team, compact cards, back-to-top button (~24 -> ~17 screens).
+- **Booking form:** optional comment field (special requests, accessibility, preferences).
+- **Bigger logo.**
+
+Still waiting for MercyMed: opening hours, email, prices, staff experience, review of RU/KY translations,
+a live Instagram feed (needs the clinic to connect its Instagram account to a feed widget).
+Not done (team decision pending): an easy way for clinic staff to update the site without editing code.
 
 ## Files
 - `index.html` – the page (English text)
 - `js/i18n.js` – Russian and Kyrgyz text
-- `js/config.js` – team, prices, WhatsApp number, Instagram
+- `js/config.js` – team (names in 3 languages), prices, WhatsApp number, Instagram
 - `js/main.js` – menu, languages, team, booking
 - `css/style.css` – styles (brand colours at the top)
 - `images/` – logo emblem, team photos and mobile clinic photo (from the client presentation)
