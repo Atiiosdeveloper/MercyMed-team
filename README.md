@@ -46,4 +46,4 @@ Not done (team decision pending): an easy way for clinic staff to update the sit
 - `js/config.js` – team (names in 3 languages), prices, WhatsApp number, Instagram
 - `js/main.js` – menu, languages, team, booking
 - `css/style.css` – styles (brand colours at the top)
-- `images/` – logo emblem, team photos and mobile clinic photo (from the client presentation)
+- `images/` – logo emblem and team photos (from the client presentation), clinic reception photo
