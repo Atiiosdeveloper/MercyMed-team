@@ -1,5 +1,5 @@
 /* MercyMed – page behaviour: mobile menu, languages, prices, team,
-   WhatsApp booking. Clinic data lives in js/config.js. */
+   booking buttons that open WhatsApp. Clinic data lives in js/config.js. */
 (function () {
   "use strict";
 
@@ -107,24 +107,6 @@
     });
   }
 
-  /* ---------- Booking form: doctor list ---------- */
-  var form = document.getElementById("book-form");
-  var doctorSelect = form.doctor;
-  team.filter(function (m) { return m.bookable; }).forEach(function (m) {
-    var o = document.createElement("option");
-    o.value = m.name.en;
-    doctorSelect.appendChild(o);
-  });
-  function doctorByValue(v) {
-    return team.filter(function (x) { return x.name.en === v; })[0];
-  }
-  function renderDoctorOptions() {
-    Array.prototype.forEach.call(doctorSelect.options, function (o) {
-      if (!o.value) return;
-      o.textContent = pick(doctorByValue(o.value).name) + " – " + pick(doctorByValue(o.value).role);
-    });
-  }
-
   /* ---------- Instagram (from config) ---------- */
   function renderInstagram() {
     var a = document.getElementById("insta-link");
@@ -137,118 +119,6 @@
     a.rel = "noopener";
     a.removeAttribute("aria-disabled");
   }
-
-  /* ---------- Booking via WhatsApp ---------- */
-  var preview = document.getElementById("preview");
-  var previewText = document.getElementById("preview-text");
-  var waLink = document.getElementById("wa-link");
-  var copyOk = document.getElementById("copy-ok");
-
-  /* Dates are typed as DD.MM.YYYY (the format used in Kyrgyzstan).
-     Native date pickers are not used because they show the browser's format. */
-  function parseDate(text) {              // "3.12.2026" -> "2026-12-03", or null
-    var m = String(text).trim().match(/^(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{4})$/);
-    if (!m) return null;
-    var d = +m[1], mo = +m[2], y = +m[3];
-    var date = new Date(y, mo - 1, d);
-    if (date.getFullYear() !== y || date.getMonth() !== mo - 1 || date.getDate() !== d) return null;
-    return y + "-" + ("0" + mo).slice(-2) + "-" + ("0" + d).slice(-2);
-  }
-  function formatDate(text) {             // any valid input -> "03.12.2026"
-    var iso = parseDate(text);
-    if (!iso) return String(text).trim();
-    var p = iso.split("-");
-    return p[2] + "." + p[1] + "." + p[0];
-  }
-  // Add the dots while typing: "03" -> "03.", "03.12" -> "03.12.", pasted "03122026" -> "03.12.2026"
-  [form.dob, form.prefdate].forEach(function (input) {
-    input.addEventListener("input", function (e) {
-      if (e.inputType && e.inputType.indexOf("delete") === 0) return;
-      var v = input.value;
-      if (/^\d{3,8}$/.test(v)) {
-        input.value = v.slice(0, 2) + "." + v.slice(2, 4) + (v.length > 4 ? "." + v.slice(4) : "");
-      } else if (/^\d{2}$/.test(v) || /^\d{1,2}\.\d{2}$/.test(v)) {
-        input.value = v + ".";
-      }
-    });
-  });
-
-  function buildMessage() {
-    var lines = [
-      t("msgHello"),
-      t("msgName") + ": " + form.name.value.trim(),
-      t("msgDob") + ": " + formatDate(form.dob.value),
-      t("msgPhone") + ": " + form.phone.value.trim()
-    ];
-    var type = form.type.value;
-    if (type) lines.push(t("msgType") + ": " + t(type === "child" ? "fTypeChild" : "fTypeAdult"));
-    if (form.doctor.value) lines.push(t("msgDoctor") + ": " + pick(doctorByValue(form.doctor.value).name));
-    if (form.prefdate.value.trim()) lines.push(t("msgDate") + ": " + formatDate(form.prefdate.value));
-    var note = form.note.value.trim().replace(/\s+/g, " ");
-    if (note) lines.push(t("msgNote") + ": " + note);
-    var msg = lines.join("\n");
-    previewText.textContent = msg;
-    waLink.href = waUrl(msg);
-    return msg;
-  }
-
-  /* Validation: name, a date of birth that is not in the future,
-     and a phone number with at least 9 digits. */
-  function todayISO() {
-    var d = new Date();
-    d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
-    return d.toISOString().slice(0, 10);
-  }
-
-  var checks = [
-    { input: form.name, error: "err-name", ok: function (v) { return v.trim().length >= 2; } },
-    { input: form.dob, error: "err-dob", ok: function (v) {
-        var iso = parseDate(v); return !!iso && iso <= todayISO() && iso >= "1900-01-01";
-      } },
-    { input: form.phone, error: "err-phone", ok: function (v) {
-        return /^[0-9+()\-\s]+$/.test(v.trim()) && v.replace(/\D/g, "").length >= 9;
-      } },
-    // Optional: empty is fine, otherwise today or later
-    { input: form.prefdate, error: "err-date", ok: function (v) {
-        if (!v.trim()) return true; var iso = parseDate(v); return !!iso && iso >= todayISO();
-      } }
-  ];
-  function showError(c, bad) {
-    document.getElementById(c.error).hidden = !bad;
-    if (bad) c.input.setAttribute("aria-invalid", "true");
-    else c.input.removeAttribute("aria-invalid");
-  }
-  function validate() {
-    var firstBad = null;
-    checks.forEach(function (c) {
-      var bad = !c.ok(c.input.value);
-      showError(c, bad);
-      if (bad && !firstBad) firstBad = c.input;
-    });
-    if (firstBad) firstBad.focus();
-    return !firstBad;
-  }
-  // Clear a field's error as soon as it is fixed
-  checks.forEach(function (c) {
-    c.input.addEventListener("input", function () {
-      if (c.input.getAttribute("aria-invalid") === "true" && c.ok(c.input.value)) showError(c, false);
-    });
-  });
-
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    if (!validate()) { preview.hidden = true; return; }
-    var msg = buildMessage();
-    preview.hidden = false;
-    copyOk.hidden = true;
-    window.open(waUrl(msg), "_blank", "noopener");
-  });
-
-  document.getElementById("copy-btn").addEventListener("click", function () {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(previewText.textContent).then(function () { copyOk.hidden = false; }, function () {});
-    }
-  });
 
   document.querySelectorAll('[aria-disabled="true"]').forEach(function (el) {
     el.addEventListener("click", function (e) {
@@ -336,9 +206,7 @@
     document.querySelector(".translation-note").hidden = lang === "en";
     renderLinks();
     renderTeam();
-    renderDoctorOptions();
     applyCollapse();
-    if (!preview.hidden) buildMessage();
     try { localStorage.setItem("mm-lang", lang); } catch (e) { /* storage unavailable */ }
   }
   document.querySelectorAll(".lang-switch button").forEach(function (b) {

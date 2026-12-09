@@ -44,7 +44,7 @@
           <button type="button" data-lang="ru" lang="ru">RU</button>
           <button type="button" data-lang="ky" lang="ky">KY</button>
         </div>
-        <a href="#book" class="btn btn-primary btn-sm header-cta" data-i18n="ctaBook">Book appointment</a>
+        <a data-wa="msgHello" target="_blank" rel="noopener" class="btn btn-primary btn-sm header-cta" data-i18n="ctaBook">Book appointment</a>
         <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
           <span class="nav-toggle-bar" aria-hidden="true"></span>
           <span class="visually-hidden" data-i18n="menu">Menu</span>
@@ -62,7 +62,7 @@
           <li><a href="#mobile-clinics" data-i18n="navMobile">Mobile Clinics</a></li>
           <li><a href="#contact" data-i18n="navContact">Contact</a></li>
         </ul>
-        <a href="#book" class="btn btn-primary nav-cta" data-i18n="ctaBook">Book appointment</a>
+        <a data-wa="msgHello" target="_blank" rel="noopener" class="btn btn-primary nav-cta" data-i18n="ctaBook">Book appointment</a>
       </nav>
     </div>
   </header>
@@ -77,7 +77,7 @@
           <h1 data-i18n="heroTitle">Care for the whole family, in one place.</h1>
           <p class="lead" data-i18n="heroLead">Evidence-based medicine from local and international doctors, with a special focus on children. From pregnancy and babies to teenagers and adults – without unnecessary tests or specialist visits.</p>
           <div class="hero-buttons">
-            <a href="#book" class="btn btn-primary" data-i18n="ctaBookConsult">Book a consultation</a>
+            <a data-wa="msgHello" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="ctaBookConsult">Book a consultation</a>
             <a href="#services" class="btn btn-outline" data-i18n="ctaDiscover">Discover our services</a>
             <a href="#contact" class="btn btn-outline mobile-only" data-i18n="ctaContact">Address &amp; contacts</a>
           </div>
@@ -225,7 +225,7 @@
             <li data-i18n="intl3">Medical documents and certificates for flying, travel and insurance</li>
             <li data-i18n="intl4">Evidence-based care that follows international standards</li>
           </ul>
-          <a class="btn btn-primary" href="#book" data-i18n="intlCta">Book an appointment</a>
+          <a class="btn btn-primary" data-wa="msgHello" target="_blank" rel="noopener" data-i18n="intlCta">Book an appointment</a>
         </div>
         <div class="lang-card">
           <h3 data-i18n="langsT">We speak your language</h3>
@@ -310,75 +310,6 @@
       </div>
     </section>
 
-    <!-- BOOKING -->
-    <section id="book" class="section">
-      <div class="container booking">
-        <div>
-          <h2 data-i18n="bookTitle">Request an appointment</h2>
-          <p data-i18n="bookLead">Booking takes about one minute and works on any phone with WhatsApp.</p>
-          <ol class="steps steps-col">
-            <li><span>1</span><p data-i18n="bStep1">Fill in your name, date of birth and phone number.</p></li>
-            <li><span>2</span><p data-i18n="bStep2">Press "Send via WhatsApp": WhatsApp opens with your message ready.</p></li>
-            <li><span>3</span><p data-i18n="bStep3">Press send in WhatsApp. Our receptionist replies with a free time.</p></li>
-          </ol>
-          <p class="proto-label" data-i18n="bookProto">Your message goes straight to MercyMed's receptionist on WhatsApp (+996 770 231 813). This website does not store your details.</p>
-        </div>
-        <form id="book-form" class="form" novalidate>
-          <div class="field">
-            <label for="f-name" data-i18n="fName">Name and surname</label>
-            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="err-name">
-            <p class="field-error" id="err-name" hidden data-i18n="errName">Please enter your name and surname.</p>
-          </div>
-          <div class="field">
-            <label for="f-dob" data-i18n="fDob">Date of birth</label>
-            <input id="f-dob" name="dob" type="text" inputmode="numeric" autocomplete="bday" maxlength="10" placeholder="DD.MM.YYYY" data-i18n-ph="phDate" required aria-describedby="err-dob">
-            <p class="field-error" id="err-dob" hidden data-i18n="errDob">Please enter your date of birth as DD.MM.YYYY (not in the future).</p>
-          </div>
-          <div class="field">
-            <label for="f-phone" data-i18n="fPhone">Phone number</label>
-            <input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+996 ..." required aria-describedby="err-phone">
-            <p class="field-error" id="err-phone" hidden data-i18n="errPhone">Please enter a valid phone number (at least 9 digits, e.g. +996 555 123 456).</p>
-          </div>
-          <div class="field">
-            <label for="f-type" data-i18n="fType">Consultation (optional)</label>
-            <select id="f-type" name="type">
-              <option value="" data-i18n="fTypeAny">Not sure yet</option>
-              <option value="child" data-i18n="fTypeChild">Child or teenager (pediatrics)</option>
-              <option value="adult" data-i18n="fTypeAdult">Adult (family medicine)</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="f-doctor" data-i18n="fDoctor">Preferred doctor (optional)</label>
-            <select id="f-doctor" name="doctor">
-              <option value="" data-i18n="fDoctorAny">Any available doctor</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="f-date" data-i18n="fDate">Preferred appointment date (optional)</label>
-            <input id="f-date" name="prefdate" type="text" inputmode="numeric" maxlength="10" placeholder="DD.MM.YYYY" data-i18n-ph="phDate" aria-describedby="err-date">
-            <p class="field-error" id="err-date" hidden data-i18n="errDate">Please enter today or a later date as DD.MM.YYYY.</p>
-          </div>
-          <div class="field">
-            <label for="f-note" data-i18n="fNote">Comment (optional)</label>
-            <textarea id="f-note" name="note" rows="3" maxlength="300" placeholder="For example: wheelchair access, need an interpreter, morning is better" data-i18n-ph="phNote"></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary btn-wa-main">
-            <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg>
-            <span data-i18n="fSubmit">Send via WhatsApp</span>
-          </button>
-          <div class="preview" id="preview" hidden aria-live="polite">
-            <p class="preview-label" data-i18n="fPreview">Message preview</p>
-            <pre id="preview-text"></pre>
-            <div class="preview-actions">
-              <a id="wa-link" class="btn btn-whatsapp" target="_blank" rel="noopener" data-i18n="fWa">Open WhatsApp again</a>
-              <button type="button" id="copy-btn" class="btn btn-outline" data-i18n="fCopy">Copy message</button>
-            </div>
-            <p class="small-note" id="copy-ok" hidden data-i18n="fCopied">Message copied.</p>
-          </div>
-        </form>
-      </div>
-    </section>
-
     <!-- FAQ -->
     <section id="faq" class="section section-tint">
       <div class="container faq">
@@ -405,7 +336,7 @@
         </details>
         <details>
           <summary data-i18n="q6">How do I book an appointment?</summary>
-          <p data-i18n="a6">Use the booking form on this page or message us on WhatsApp. Our receptionist replies and confirms a time.</p>
+          <p data-i18n="a6">Press "Book appointment": WhatsApp opens with a message to our receptionist, who replies and confirms a time. Or write to +996 770 231 813.</p>
         </details>
       </div>
     </section>
@@ -476,7 +407,7 @@
   <button type="button" class="to-top" id="to-top" aria-label="Back to top" data-i18n-aria="ariaToTop" hidden>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
   </button>
-  <a class="wa-float" href="#book">
+  <a class="wa-float" data-wa="msgHello" target="_blank" rel="noopener">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg>
     <span data-i18n="ctaBook">Book appointment</span>
   </a>
