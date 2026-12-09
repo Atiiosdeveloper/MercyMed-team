@@ -66,14 +66,12 @@
   /* ---------- Prices and WhatsApp buttons ---------- */
   function renderLinks() {
     var prices = cfg.prices || {};
+    // A price row is shown only once the clinic has added that price in config.js
     document.querySelectorAll("[data-price]").forEach(function (el) {
       var p = prices[el.getAttribute("data-price")];
-      el.textContent = p ? p : t("priceAsk");
-      el.classList.toggle("price-known", !!p);
-    });
-    document.querySelectorAll("[data-ask]").forEach(function (a) {
-      var title = a.closest(".service").querySelector("h3").textContent;
-      a.href = waUrl(t("msgPriceQ") + " " + title);
+      el.textContent = p || "";
+      el.classList.add("price-known");
+      el.closest(".price-row").hidden = !p;
     });
     document.querySelectorAll("[data-wa]").forEach(function (a) {
       a.href = waUrl(t(a.getAttribute("data-wa")));

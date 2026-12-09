@@ -158,9 +158,8 @@
             <h3 data-i18n="consultT">Doctor consultations</h3>
             <p data-i18n="consultD">Daily consultations for children and adults: family medicine and pediatrics, plus gynecology, pulmonology, pediatric oncology and physiotherapy. We can also give medicines and IV infusions. We are an outpatient clinic, so patients do not stay overnight.</p>
             <p class="for"><strong data-i18n="forLabel">Good for:</strong> <span data-i18n="consultFor">the whole family, from babies to adults</span></p>
-            <div class="price-row">
+            <div class="price-row" hidden>
               <span class="price"><span data-i18n="priceLabel">Price:</span> <strong data-price="consult"></strong></span>
-              <a class="btn btn-outline btn-sm" data-ask="consult" target="_blank" rel="noopener" data-i18n="askPrice">Ask about price</a>
             </div>
           </article>
           <article class="service">
@@ -168,9 +167,8 @@
             <h3 data-i18n="checkupsT">Preventive check-ups</h3>
             <p data-i18n="checkupsD">Growth and development checks for children, check-ups for women and men, vision screening, EKG, screening for anemia and diabetes, and laboratory tests.</p>
             <p class="for"><strong data-i18n="forLabel">Good for:</strong> <span data-i18n="checkupsFor">children, adults and company staff</span></p>
-            <div class="price-row">
+            <div class="price-row" hidden>
               <span class="price"><span data-i18n="priceLabel">Price:</span> <strong data-price="checkups"></strong></span>
-              <a class="btn btn-outline btn-sm" data-ask="checkups" target="_blank" rel="noopener" data-i18n="askPrice">Ask about price</a>
             </div>
           </article>
           <article class="service">
@@ -178,9 +176,8 @@
             <h3 data-i18n="diagT">Ultrasound &amp; diagnostics</h3>
             <p data-i18n="diagD">Ultrasound, EKG (heart test), vision testing and audiometry (hearing test). Available after a consultation with our doctor.</p>
             <p class="for"><strong data-i18n="forLabel">Good for:</strong> <span data-i18n="diagFor">patients referred by our doctors</span></p>
-            <div class="price-row">
+            <div class="price-row" hidden>
               <span class="price"><span data-i18n="priceLabel">Price:</span> <strong data-price="diagnostics"></strong></span>
-              <a class="btn btn-outline btn-sm" data-ask="diagnostics" target="_blank" rel="noopener" data-i18n="askPrice">Ask about price</a>
             </div>
           </article>
           <article class="service">
@@ -188,9 +185,8 @@
             <h3 data-i18n="labT">In-house laboratory</h3>
             <p data-i18n="labD">Our partner laboratory Express Plus works inside the clinic. MercyMed patients get a 30% discount on all lab tests. Results are opened with a QR code.</p>
             <p class="badge" data-i18n="labBadge">−30% on all lab tests</p>
-            <div class="price-row">
+            <div class="price-row" hidden>
               <span class="price"><span data-i18n="priceLabel">Price:</span> <strong data-price="lab"></strong></span>
-              <a class="btn btn-outline btn-sm" data-ask="lab" target="_blank" rel="noopener" data-i18n="askPrice">Ask about price</a>
             </div>
           </article>
           <article class="service">
@@ -198,9 +194,8 @@
             <h3 data-i18n="docsT">Medical documents &amp; certificates</h3>
             <p data-i18n="docsD">Medical documents and certificates for school, flying, travel and tourism, employment and insurance. Reports are available in several languages.</p>
             <p class="for"><strong data-i18n="forLabel">Good for:</strong> <span data-i18n="docsFor">students, travellers and employees</span></p>
-            <div class="price-row">
+            <div class="price-row" hidden>
               <span class="price"><span data-i18n="priceLabel">Price:</span> <strong data-price="documents"></strong></span>
-              <a class="btn btn-outline btn-sm" data-ask="documents" target="_blank" rel="noopener" data-i18n="askPrice">Ask about price</a>
             </div>
           </article>
           <article class="service">
@@ -208,13 +203,12 @@
             <h3 data-i18n="doulaT">Pregnancy &amp; doula support</h3>
             <p data-i18n="doulaD">Birth preparation courses with our certified doula, and support in pregnancy, childbirth and after birth. Pregnant patients can also see our gynecologist.</p>
             <p class="for"><strong data-i18n="forLabel">Good for:</strong> <span data-i18n="doulaFor">expectant mothers and families</span></p>
-            <div class="price-row">
+            <div class="price-row" hidden>
               <span class="price"><span data-i18n="priceLabel">Price:</span> <strong data-price="doula"></strong></span>
-              <a class="btn btn-outline btn-sm" data-ask="doula" target="_blank" rel="noopener" data-i18n="askPrice">Ask about price</a>
             </div>
           </article>
         </div>
-        <p class="tbc" data-i18n="servicesTbc">The price list is being confirmed by MercyMed. Until then, tap "Ask about price" and the clinic will reply on WhatsApp.</p>
+        <p class="services-note"><span data-i18n="servicesNote">Prices: our receptionist tells you the price when you book. Questions before that?</span> <a href="#contact" data-i18n="servicesNoteLink">Contact us</a></p>
       </div>
     </section>
 
@@ -230,7 +224,7 @@
             <li data-i18n="intl3">Medical documents and certificates for flying, travel and insurance</li>
             <li data-i18n="intl4">Evidence-based care that follows international standards</li>
           </ul>
-          <a class="btn btn-primary" data-wa="msgIntl" target="_blank" rel="noopener" data-i18n="intlCta">Message us on WhatsApp</a>
+          <a class="btn btn-primary" href="#book" data-i18n="intlCta">Book an appointment</a>
         </div>
         <div class="lang-card">
           <h3 data-i18n="langsT">We speak your language</h3>
@@ -258,7 +252,7 @@
             <li data-i18n="corp3">Medical documents for employment and school</li>
             <li data-i18n="corp4">Care in Kyrgyz, Russian, English and more</li>
           </ul>
-          <a class="btn btn-outline" data-wa="msgCorp" target="_blank" rel="noopener" data-i18n="corpCta">Contact us about a partnership</a>
+          <a class="btn btn-outline" href="#contact" data-i18n="corpCta">Contact us about a partnership</a>
         </div>
         <div class="quote-card">
           <p data-i18n="corpQuote">"Evidence-based and international medicine, close to home."</p>
@@ -278,7 +272,7 @@
             <li data-i18n="edu3">We hope to start training resident doctors soon</li>
             <li data-i18n="edu4">Hospitals and medical schools are welcome to contact us</li>
           </ul>
-          <a class="btn btn-outline" data-wa="msgEdu" target="_blank" rel="noopener" data-i18n="eduCta">Ask about training</a>
+          <a class="btn btn-outline" href="#contact" data-i18n="eduCta">Ask about training</a>
         </div>
         <div class="stat-card">
           <img src="images/mercymed-emblem.png" alt="" width="96" height="96">
@@ -307,7 +301,7 @@
             <li data-i18n="mob2">Consultations, medicines and health advice for people with little access to doctors</li>
             <li data-i18n="mob3">We come when a village, health centre or local community invites us</li>
           </ul>
-          <a class="btn btn-outline" data-wa="msgMobile" target="_blank" rel="noopener" data-i18n="mobileCta">Invite us or support our work</a>
+          <a class="btn btn-outline" href="#contact" data-i18n="mobileCta">Invite us or support our work</a>
         </div>
         <figure class="photo-card">
           <img src="images/mobile-clinic.jpg" alt="Patients waiting at a MercyMed mobile clinic" data-i18n-alt="mobileAlt" width="1000" height="1023" loading="lazy">
@@ -438,7 +432,6 @@
             <div class="contact-card">
               <h3 data-i18n="cPhoneT">WhatsApp</h3>
               <p class="phone-big"><a href="https://wa.me/996770231813" data-wa="msgGreet" target="_blank" rel="noopener">+996 770 231 813</a></p>
-              <a class="btn btn-primary btn-sm" data-wa="msgGreet" target="_blank" rel="noopener" data-i18n="cWaBtn">Message us on WhatsApp</a>
               <p class="tbc" data-i18n="cEmail">[Email TBC]</p>
             </div>
             <div class="contact-card">
@@ -475,9 +468,9 @@
     </div>
   </footer>
 
-  <a class="wa-float" data-wa="msgGreet" target="_blank" rel="noopener" aria-label="WhatsApp" data-i18n-aria="ariaWa">
+  <a class="wa-float" href="#book">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg>
-    <span data-i18n="floatWa">WhatsApp</span>
+    <span data-i18n="ctaBook">Book appointment</span>
   </a>
 
   <script src="js/config.js"></script>

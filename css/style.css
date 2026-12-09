@@ -376,3 +376,9 @@ h3.sub { margin-top: 1.6em; color: var(--red); font-size: 1.15rem; }
 /* "Translation pending review" now sits in the grey top bar, not a big yellow bar */
 .proto-bar .translation-note { display: inline; margin: 0 0 0 6px; padding: 0; background: none; color: var(--white); font-weight: 700; font-size: inherit; }
 .proto-bar .translation-note[hidden] { display: none; }
+
+/* One clear booking action: the floating button is for phones only and opens the booking form */
+.wa-float { display: none; }
+@media (max-width: 860px) { .wa-float { display: inline-flex; } }
+.services-note { margin: 18px 0 0; font-size: .98rem; }
+.services-note a { color: var(--grey); font-weight: 700; text-decoration-color: var(--orange-2); text-underline-offset: 3px; }
