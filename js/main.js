@@ -43,6 +43,15 @@
   document.querySelectorAll("[data-i18n-title]").forEach(function (el) {
     english[el.getAttribute("data-i18n-title")] = el.title;
   });
+  document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+    english[el.getAttribute("data-i18n-aria")] = el.getAttribute("aria-label");
+  });
+  document.querySelectorAll("[data-i18n-ph]").forEach(function (el) {
+    english[el.getAttribute("data-i18n-ph")] = el.placeholder;
+  });
+  var metaDesc = document.querySelector('meta[name="description"]');
+  english.pageTitle = document.title;
+  english.pageDesc = metaDesc.content;
 
   function t(key) {
     if (current !== "en" && dict[current] && dict[current][key]) return dict[current][key];
@@ -83,16 +92,16 @@
         pic = document.createElement("img");
         pic.className = "avatar avatar-photo";
         pic.src = m.photo;
-        pic.alt = m.photoIsNotPortrait ? pick(m.role) : m.name;
+        pic.alt = m.photoIsNotPortrait ? pick(m.role) : pick(m.name);
         pic.width = 120; pic.height = 120;
         pic.loading = "lazy";
       } else {
         pic = document.createElement("div");
         pic.className = "avatar";
         pic.setAttribute("aria-hidden", "true");
-        pic.textContent = m.name.replace(/^Dr\.?\s*/, "").charAt(0);
+        pic.textContent = pick(m.name).replace(/^(Dr\.?|д-р)\s*/, "").charAt(0);
       }
-      var h = document.createElement("h3"); h.textContent = m.name;
+      var h = document.createElement("h3"); h.textContent = pick(m.name);
       var r = document.createElement("p"); r.className = "role"; r.textContent = pick(m.role);
       var b = document.createElement("p"); b.className = "bio"; b.textContent = pick(m.bio);
       card.append(pic, h, r, b);
@@ -105,14 +114,16 @@
   var doctorSelect = form.doctor;
   team.filter(function (m) { return m.bookable; }).forEach(function (m) {
     var o = document.createElement("option");
-    o.value = m.name;
+    o.value = m.name.en;
     doctorSelect.appendChild(o);
   });
+  function doctorByValue(v) {
+    return team.filter(function (x) { return x.name.en === v; })[0];
+  }
   function renderDoctorOptions() {
     Array.prototype.forEach.call(doctorSelect.options, function (o) {
       if (!o.value) return;
-      var m = team.filter(function (x) { return x.name === o.value; })[0];
-      o.textContent = m.name + " – " + pick(m.role);
+      o.textContent = pick(doctorByValue(o.value).name) + " – " + pick(doctorByValue(o.value).role);
     });
   }
 
@@ -135,11 +146,34 @@
   var waLink = document.getElementById("wa-link");
   var copyOk = document.getElementById("copy-ok");
 
-  // 2026-12-03 -> 03.12.2026, the format used in Kyrgyzstan
-  function formatDate(iso) {
-    var p = iso.split("-");
-    return p.length === 3 ? p[2] + "." + p[1] + "." + p[0] : iso;
+  /* Dates are typed as DD.MM.YYYY (the format used in Kyrgyzstan).
+     Native date pickers are not used because they show the browser's format. */
+  function parseDate(text) {              // "3.12.2026" -> "2026-12-03", or null
+    var m = String(text).trim().match(/^(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{4})$/);
+    if (!m) return null;
+    var d = +m[1], mo = +m[2], y = +m[3];
+    var date = new Date(y, mo - 1, d);
+    if (date.getFullYear() !== y || date.getMonth() !== mo - 1 || date.getDate() !== d) return null;
+    return y + "-" + ("0" + mo).slice(-2) + "-" + ("0" + d).slice(-2);
   }
+  function formatDate(text) {             // any valid input -> "03.12.2026"
+    var iso = parseDate(text);
+    if (!iso) return String(text).trim();
+    var p = iso.split("-");
+    return p[2] + "." + p[1] + "." + p[0];
+  }
+  // Add the dots while typing: "03" -> "03.", "03.12" -> "03.12.", pasted "03122026" -> "03.12.2026"
+  [form.dob, form.prefdate].forEach(function (input) {
+    input.addEventListener("input", function (e) {
+      if (e.inputType && e.inputType.indexOf("delete") === 0) return;
+      var v = input.value;
+      if (/^\d{3,8}$/.test(v)) {
+        input.value = v.slice(0, 2) + "." + v.slice(2, 4) + (v.length > 4 ? "." + v.slice(4) : "");
+      } else if (/^\d{2}$/.test(v) || /^\d{1,2}\.\d{2}$/.test(v)) {
+        input.value = v + ".";
+      }
+    });
+  });
 
   function buildMessage() {
     var lines = [
@@ -150,8 +184,8 @@
     ];
     var type = form.type.value;
     if (type) lines.push(t("msgType") + ": " + t(type === "child" ? "fTypeChild" : "fTypeAdult"));
-    if (form.doctor.value) lines.push(t("msgDoctor") + ": " + form.doctor.value);
-    if (form.prefdate.value) lines.push(t("msgDate") + ": " + formatDate(form.prefdate.value));
+    if (form.doctor.value) lines.push(t("msgDoctor") + ": " + pick(doctorByValue(form.doctor.value).name));
+    if (form.prefdate.value.trim()) lines.push(t("msgDate") + ": " + formatDate(form.prefdate.value));
     var msg = lines.join("\n");
     previewText.textContent = msg;
     waLink.href = waUrl(msg);
@@ -165,17 +199,19 @@
     d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
     return d.toISOString().slice(0, 10);
   }
-  form.dob.max = todayISO();
-  form.prefdate.min = todayISO();   // no past dates for the appointment
 
   var checks = [
     { input: form.name, error: "err-name", ok: function (v) { return v.trim().length >= 2; } },
-    { input: form.dob, error: "err-dob", ok: function (v) { return !!v && v <= todayISO() && v >= "1900-01-01"; } },
+    { input: form.dob, error: "err-dob", ok: function (v) {
+        var iso = parseDate(v); return !!iso && iso <= todayISO() && iso >= "1900-01-01";
+      } },
     { input: form.phone, error: "err-phone", ok: function (v) {
         return /^[0-9+()\-\s]+$/.test(v.trim()) && v.replace(/\D/g, "").length >= 9;
       } },
     // Optional: empty is fine, otherwise today or later
-    { input: form.prefdate, error: "err-date", ok: function (v) { return !v || v >= todayISO(); } }
+    { input: form.prefdate, error: "err-date", ok: function (v) {
+        if (!v.trim()) return true; var iso = parseDate(v); return !!iso && iso >= todayISO();
+      } }
   ];
   function showError(c, bad) {
     document.getElementById(c.error).hidden = !bad;
@@ -234,6 +270,20 @@
     document.querySelectorAll("[data-i18n-title]").forEach(function (el) {
       el.title = t(el.getAttribute("data-i18n-title"));
     });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+      el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria")));
+    });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function (el) {
+      el.placeholder = t(el.getAttribute("data-i18n-ph"));
+    });
+    document.title = t("pageTitle");
+    metaDesc.content = t("pageDesc");
+    // Shareable link to this language, e.g. ...?lang=ru
+    try {
+      var url = new URL(location.href);
+      url.searchParams.set("lang", lang);
+      history.replaceState(null, "", url);
+    } catch (e) { /* not available, e.g. opened as a local file */ }
     document.querySelectorAll(".lang-switch button").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
     });
@@ -278,5 +328,9 @@
   renderInstagram();
   var saved = null;
   try { saved = localStorage.getItem("mm-lang"); } catch (e) { /* ignore */ }
-  setLanguage(saved || browserLanguage());
+  var fromUrl = null;
+  try { fromUrl = new URLSearchParams(location.search).get("lang"); } catch (e) { /* ignore */ }
+  if (["en", "ru", "ky"].indexOf(fromUrl) === -1) fromUrl = null;
+  // A link with ?lang= wins, then the visitor's last choice, then the browser language
+  setLanguage(fromUrl || saved || browserLanguage());
 })();

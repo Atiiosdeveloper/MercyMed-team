@@ -23,11 +23,11 @@ window.MM_CONFIG = {
     doula: ""
   },
 
-  // Team: name, photo, role and a short bio in 3 languages.
+  // Team: name, photo, role and a short bio in 3 languages (names in Cyrillic for RU/KY).
   // bookable: true = shown in "Preferred doctor" in the booking form.
   team: [
     {
-      name: "Mahabat Alieva", photo: "images/team/mahabat-alieva.jpg", bookable: true,
+      name: { en: "Mahabat Alieva", ru: "Махабат Алиева", ky: "Махабат Алиева" }, photo: "images/team/mahabat-alieva.jpg", bookable: true,
       role: { en: "Director / Doula", ru: "Директор / доула", ky: "Директор / доула" },
       bio: {
         en: "A Kyrgyz nurse and certified doula who started MercyMed's mobile clinics with Dr. Jonathan over 10 years ago. She runs birth preparation courses and supports families in pregnancy, birth and after birth.",
@@ -36,7 +36,7 @@ window.MM_CONFIG = {
       }
     },
     {
-      name: "Dr. Jonathan Williams", photo: "images/team/jonathan-williams.jpg", bookable: true,
+      name: { en: "Dr. Jonathan Williams", ru: "д-р Джонатан Уильямс", ky: "д-р Джонатан Уильямс" }, photo: "images/team/jonathan-williams.jpg", bookable: true,
       role: { en: "Chief Doctor / Pediatrics", ru: "Главный врач / педиатрия", ky: "Башкы дарыгер / педиатрия" },
       bio: {
         en: "Our chief doctor and a pediatrician. Over 10 years ago he co-founded the mobile clinics that MercyMed grew out of.",
@@ -45,7 +45,7 @@ window.MM_CONFIG = {
       }
     },
     {
-      name: "Dr. Irina Pak", photo: "images/team/irina-pak.jpg", bookable: true,
+      name: { en: "Dr. Irina Pak", ru: "д-р Ирина Пак", ky: "д-р Ирина Пак" }, photo: "images/team/irina-pak.jpg", bookable: true,
       role: { en: "Pediatrics / Family Medicine", ru: "Педиатрия / семейная медицина", ky: "Педиатрия / үй-бүлөлүк медицина" },
       bio: {
         en: "A doctor from Kyrgyzstan who has worked with MercyMed for a long time. She cares for both children and adults.",
@@ -54,7 +54,7 @@ window.MM_CONFIG = {
       }
     },
     {
-      name: "Dr. Nasyikat Dononbaeva", photo: "images/team/nasyikat-dononbaeva.jpg", bookable: true,
+      name: { en: "Dr. Nasyikat Dononbaeva", ru: "д-р Насыйкат Дононбаева", ky: "д-р Насыйкат Дононбаева" }, photo: "images/team/nasyikat-dononbaeva.jpg", bookable: true,
       role: { en: "Internal Medicine / Pulmonology", ru: "Терапия / пульмонология", ky: "Терапия / пульмонология" },
       bio: {
         en: "A doctor from Kyrgyzstan who has worked with MercyMed for a long time. She cares for adult patients, including lung and breathing problems.",
@@ -63,7 +63,7 @@ window.MM_CONFIG = {
       }
     },
     {
-      name: "Dr. Nabat Gasimova", photo: "images/team/nabat-gasimova.jpg", bookable: true,
+      name: { en: "Dr. Nabat Gasimova", ru: "д-р Набат Гасимова", ky: "д-р Набат Гасимова" }, photo: "images/team/nabat-gasimova.jpg", bookable: true,
       role: { en: "Pediatrics / Intensive Care", ru: "Педиатрия / интенсивная терапия", ky: "Педиатрия / интенсивдүү терапия" },
       bio: {
         en: "A doctor from Kyrgyzstan who has worked with MercyMed for a long time. She is a pediatrician with intensive care experience.",
@@ -72,7 +72,7 @@ window.MM_CONFIG = {
       }
     },
     {
-      name: "Dr. Nancy Yau", photo: "images/team/nancy-yau.jpg", bookable: true,
+      name: { en: "Dr. Nancy Yau", ru: "д-р Нэнси Яу", ky: "д-р Нэнси Яу" }, photo: "images/team/nancy-yau.jpg", bookable: true,
       role: { en: "Pediatrics", ru: "Педиатрия", ky: "Педиатрия" },
       bio: {
         en: "A pediatrician in our international team. She also consults in Chinese.",
@@ -81,7 +81,7 @@ window.MM_CONFIG = {
       }
     },
     {
-      name: "Dr. Lukas Meyer-Landholt", photo: "images/team/lukas-meyer-landholt.jpg", bookable: true,
+      name: { en: "Dr. Lukas Meyer-Landholt", ru: "д-р Лукас Майер-Ландхольт", ky: "д-р Лукас Майер-Ландхольт" }, photo: "images/team/lukas-meyer-landholt.jpg", bookable: true,
       role: { en: "Pediatrics / Oncology", ru: "Педиатрия / онкология", ky: "Педиатрия / онкология" },
       bio: {
         en: "A pediatrician and pediatric oncologist from Switzerland, who also sees children with blood disorders. He consults in English, German and French.",
@@ -90,7 +90,7 @@ window.MM_CONFIG = {
       }
     },
     {
-      name: "Madison Smith", photo: "images/team/madison-smith.jpg", bookable: true,
+      name: { en: "Madison Smith", ru: "Мэдисон Смит", ky: "Мэдисон Смит" }, photo: "images/team/madison-smith.jpg", bookable: true,
       role: { en: "Physical Therapist", ru: "Физиотерапевт", ky: "Физиотерапевт" },
       bio: {
         en: "A physical therapist in our international team.",
@@ -99,7 +99,7 @@ window.MM_CONFIG = {
       }
     },
     {
-      name: "Dr. Simbat Sadyrbaeva", photo: "images/team/simbat-sadyrbaeva.jpg", bookable: true,
+      name: { en: "Dr. Simbat Sadyrbaeva", ru: "д-р Симбат Садырбаева", ky: "д-р Симбат Садырбаева" }, photo: "images/team/simbat-sadyrbaeva.jpg", bookable: true,
       role: { en: "Gynecology", ru: "Гинекология", ky: "Гинекология" },
       bio: {
         en: "Our gynecologist from Kyrgyzstan, caring for women's health, including pregnant patients.",
@@ -108,7 +108,7 @@ window.MM_CONFIG = {
       }
     },
     {
-      name: "Nargiza Islamova", photo: "images/team/nargiza-islamova.jpg", photoIsNotPortrait: true, bookable: false,
+      name: { en: "Nargiza Islamova", ru: "Наргиза Исламова", ky: "Наргиза Исламова" }, photo: "images/team/nargiza-islamova.jpg", photoIsNotPortrait: true, bookable: false,
       role: { en: "Ultrasound", ru: "УЗИ", ky: "УЗИ" },
       bio: {
         en: "Our ultrasound specialist from Kyrgyzstan. Ultrasound is arranged after a consultation with our doctor.",

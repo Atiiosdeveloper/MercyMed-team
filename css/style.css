@@ -372,3 +372,7 @@ h3.sub { margin-top: 1.6em; color: var(--red); font-size: 1.15rem; }
 #instagram .insta { margin-top: 0; }
 #instagram h2 { margin-bottom: .3em; }
 #instagram h2::after { display: none; }
+
+/* "Translation pending review" now sits in the grey top bar, not a big yellow bar */
+.proto-bar .translation-note { display: inline; margin: 0 0 0 6px; padding: 0; background: none; color: var(--white); font-weight: 700; font-size: inherit; }
+.proto-bar .translation-note[hidden] { display: none; }
