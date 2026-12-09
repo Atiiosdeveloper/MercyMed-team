@@ -435,3 +435,32 @@ h3.sub { margin-top: 1.6em; color: var(--red); font-size: 1.15rem; }
 
 .field textarea { width: 100%; padding: 10px 14px; font: 1rem/1.5 var(--font-body); color: var(--grey); border: 2px solid var(--line); border-radius: 10px; background: var(--white); resize: vertical; }
 .field textarea:focus { border-color: var(--orange-2); outline: none; box-shadow: 0 0 0 3px rgba(246,146,30,.3); }
+
+/* Bigger logo so it is easy to see */
+.site-header .brand img { width: 60px; height: 60px; }
+.site-header .wordmark { font-size: 2.1rem; }
+.brand { gap: 12px; }
+@media (max-width: 860px) {
+  .site-header .brand img { width: 48px; height: 48px; }
+  .site-header .wordmark { font-size: 1.7rem; }
+}
+@media (max-width: 480px) {
+  .site-header .brand img { width: 42px; height: 42px; }
+  .site-header .wordmark { font-size: 1.45rem; }
+  .brand { gap: 8px; }
+}
+@media (max-width: 360px) {
+  .site-header .brand img { width: 36px; height: 36px; }
+  .site-header .wordmark { font-size: 1.25rem; }
+}
+.brand-footer img { width: 48px; height: 48px; }
+.brand-footer .wordmark { font-size: 1.8rem; }
+@media (max-width: 360px) {
+  .header-inner { padding: 8px 10px; column-gap: 6px; }
+  .header-actions { gap: 6px; }
+  .lang-switch button { padding: 6px 6px; }
+  .nav-toggle { width: 40px; height: 40px; }
+  .nav-toggle-bar { left: 9px; top: 19px; }
+  .highlights { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) { .proto-bar { font-size: .72rem; padding: 4px 10px; line-height: 1.35; } }
